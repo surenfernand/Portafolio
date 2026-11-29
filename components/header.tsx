@@ -6,16 +6,24 @@ import { usePathname } from "next/navigation";
 import { whatsapp } from "@/lib/content";
 import { Logo } from "./logo";
 
-const links = [
+const pageLinks = [
   { href: "/services", label: "What we do" },
   { href: "/work", label: "Our work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About us" },
-];
+] as const;
+
+const homeLinks = [
+  { href: "/#services", label: "Services" },
+  { href: "/#work", label: "Our work" },
+  { href: "/#process", label: "Process" },
+  { href: "/#faq", label: "FAQ" },
+] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const links = pathname === "/" ? homeLinks : pageLinks;
 
   function closeMenu() {
     setOpen(false);
@@ -56,7 +64,7 @@ export function Header() {
             rel="noopener noreferrer"
             onClick={closeMenu}
           >
-            WhatsApp <span aria-hidden="true">↗</span>
+            Let&apos;s talk <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>

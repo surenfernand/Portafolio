@@ -918,6 +918,51 @@ a.logo .logo-mark {
   object-fit: contain;
 }
 
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: start;
+  padding-bottom: 35px;
+}
+
+.footer-note {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 290px;
+  margin: 14px 0 0;
+  line-height: 1.65;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted);
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .footer-top,
+  .footer-bottom {
+    display: block;
+  }
+
+  .footer-links {
+    margin-top: 22px;
+  }
+
+  .footer-bottom span {
+    display: block;
+    margin-top: 8px;
+  }
+}
+
 .workspace-monogram {
   width: 58px;
   margin: 0 0 18px 2px;
