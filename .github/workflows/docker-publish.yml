@@ -78,7 +78,7 @@ jobs:
           fi
           echo "Calling Coolify deploy webhook..."
           http_code=$(curl -sS -o /tmp/coolify.out -w "%{http_code}" \
-            -X GET \
+            -X POST \
             -H "Authorization: Bearer $COOLIFY_API_TOKEN" \
             "$COOLIFY_WEBHOOK_URL")
           cat /tmp/coolify.out
