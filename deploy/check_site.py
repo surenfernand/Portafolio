@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["/", "/services", "/work", "/pricing", "/about"]
@@ -74,13 +74,27 @@ def main():
             if path == "/" and b"Web Loom Zone" not in body:
                 raise SystemExit("Homepage did not contain the site name.")
 
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    private_opener = build_opener(NoRedirect)
     for ref in PRIVATE:
+        request = Request(base + ref, method="GET")
         try:
-            with urlopen(base + ref, timeout=5):
-                raise SystemExit(f"Private file is publicly accessible: {ref}")
+            with private_opener.open(request, timeout=5) as response:
+                if response.status == 200:
+                    raise SystemExit(f"Private file is publicly accessible: {ref}")
         except HTTPError as error:
-            if error.code not in (403, 404):
-                raise
+            if error.code in (403, 404):
+                continue
+            if error.code in (301, 302, 303, 307, 308):
+                raise SystemExit(
+                    f"Private path should not redirect (got {error.code}): {ref}"
+                ) from error
+            raise
+        except URLError as error:
+            raise SystemExit(f"Private path check failed: {ref} ({error})") from error
     print(f"HTTP checks passed for {len(PAGES)} pages; deployment files are not served.")
 
 

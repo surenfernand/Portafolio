@@ -11,12 +11,28 @@ function isBypassed(pathname: string): boolean {
   return false;
 }
 
+/** Never redirect these to maintenance — they must stay 404/403 for security checks. */
+function isBlockedSourcePath(pathname: string): boolean {
+  if (pathname.startsWith("/.git")) return true;
+  if (pathname === "/.env" || pathname.startsWith("/.env.")) return true;
+  if (pathname.startsWith("/.github")) return true;
+  if (pathname.startsWith("/deploy/")) return true;
+  if (pathname === "/package.json" || pathname === "/Dockerfile") return true;
+  if (pathname.startsWith("/node_modules")) return true;
+  return false;
+}
+
 export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (isBlockedSourcePath(pathname)) {
+    return new NextResponse("Not Found", { status: 404 });
+  }
+
   if (!isMaintenanceMode()) {
     return NextResponse.next();
   }
 
-  const { pathname } = request.nextUrl;
   if (isBypassed(pathname)) {
     return NextResponse.next();
   }
