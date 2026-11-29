@@ -38,7 +38,7 @@ export function Services() {
               <ServicePreview slug="butchers-online" />
             ) : null}
             {service.title === "Custom web applications" ? (
-              <ServicePreview slug="car-service" />
+              <ServicePreview slug="mygroup-iq" />
             ) : null}
           </article>
         ))}

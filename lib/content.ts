@@ -57,24 +57,6 @@ export const projects = [
     alt: "Laptop, tablet, and phone showing the MeRaki Arts homepage",
   },
   {
-    slug: "car-service",
-    origin: "independent",
-    title: "AutoService",
-    caption: "Service dashboard",
-    category: "app",
-    description:
-      "A modern service management dashboard designed to simplify automotive workshop operations, from customer and vehicle records to appointment scheduling.",
-    features:
-      "The interface ships with sample records, including the customer, vehicle, and revenue figures on the dashboard. It is not connected to a public website.",
-    service: "Custom web application",
-    technologies: ["React", "TypeScript", "Vite"],
-    live: null,
-    images: {
-      desktop: "/projects/car-service/showcase.webp",
-    },
-    alt: "Laptop, tablet, and phone showing the AutoService dashboard",
-  },
-  {
     slug: "butchers-online",
     origin: "independent",
     title: "Butchers Online",

@@ -21,8 +21,8 @@ export function About() {
             something useful for your business.
           </p>
           <p>
-            Public repositories include an artist website, an online butcher
-            shop, and a car-service dashboard. The work uses the tools below.
+            Public repositories include an artist website and an online butcher
+            shop. The work uses the tools below.
           </p>
           <ul className="stack" aria-label="Technologies used in public projects">
             {stack.map((item) => (
