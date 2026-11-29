@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Manrope, Space_Grotesk } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { SiteProvider } from "@/components/site-provider";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -46,13 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${spaceGrotesk.variable} ${dmMono.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body>
-        <SiteProvider>
-          <Header />
-          {children}
-          <Footer />
-        </SiteProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

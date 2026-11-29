@@ -37,7 +37,7 @@ Add a Docker Image resource on the server.
 - Tag: latest, or the full commit SHA for a fixed release
 - Ports Exposes: 80
 - Ports Mappings: leave empty
-- Environment variables: none
+- Environment variables: `MAINTENANCE_MODE` — set to `false` when the public site should be live (default in the Docker image is `true` while the site is under maintenance)
 - Persistent storage: none
 
 Deploy and open the application URL. Check Home, What we do, Our work, Pricing, and About us.

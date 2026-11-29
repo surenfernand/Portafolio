@@ -15,11 +15,13 @@ SOURCE = [
     "deploy/nginx.conf",
     "deploy/start.sh",
     "app/layout.tsx",
-    "app/page.tsx",
-    "app/services/page.tsx",
-    "app/work/page.tsx",
-    "app/pricing/page.tsx",
-    "app/about/page.tsx",
+    "app/(site)/page.tsx",
+    "app/(site)/services/page.tsx",
+    "app/(site)/work/page.tsx",
+    "app/(site)/pricing/page.tsx",
+    "app/(site)/about/page.tsx",
+    "middleware.ts",
+    "app/maintenance/page.tsx",
     "app/healthz/route.ts",
 ]
 PRIVATE = [
